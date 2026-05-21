@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: hotel-pricing-add-agent
+  main:
+    web-application-type: none
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:sk-d3f8435eb08e4f23926e103f648f1522}
+      chat:
+        options:
+          model: ${QWEN_MODEL:qwen3-max}
+          temperature: 0.2
+
+add-agent:
+  output-dir: ./output
+  log-file: ./output/conversation-log.jsonl
+  reflection:
+    enabled: true
+    max-revise-rounds: 1
+
+logging:
+  level:
+    root: INFO
+    com.example.addagent: INFO
+    org.springframework.ai: WARN
